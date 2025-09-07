@@ -25,14 +25,14 @@ export class BasePage {
   }
 
   /**
-   * 等待页面加载完成
+   * Wait for page to finish loading
    */
   async waitForPageLoad() {
     await this.page.waitForLoadState('networkidle');
   }
 
   /**
-   * 刷新页面
+   * Refresh the page
    */
   async refresh() {
     await this.page.reload();
@@ -40,17 +40,17 @@ export class BasePage {
   }
 
   /**
-   * 返回上一页
+   * Go back to previous page
    */
   async goBack() {
     await this.page.goBack();
     await this.waitForPageLoad();
   }
 
-  // ==================== 元素操作 ====================
+  // ==================== Element Operations ====================
 
   /**
-   * 点击元素
+   * Click an element
    */
   async click(selector: string | Locator, options?: { timeout?: number }) {
     const locator = typeof selector === 'string' ? this.page.locator(selector) : selector;
@@ -59,7 +59,7 @@ export class BasePage {
   }
 
   /**
-   * 双击元素
+   * Double click an element
    */
   async doubleClick(selector: string | Locator) {
     const locator = typeof selector === 'string' ? this.page.locator(selector) : selector;
@@ -68,7 +68,7 @@ export class BasePage {
   }
 
   /**
-   * 右键点击元素
+   * Right click an element
    */
   async rightClick(selector: string | Locator) {
     const locator = typeof selector === 'string' ? this.page.locator(selector) : selector;
@@ -77,7 +77,7 @@ export class BasePage {
   }
 
   /**
-   * 填写输入框
+   * Fill input field
    */
   async fill(selector: string | Locator, value: string) {
     const locator = typeof selector === 'string' ? this.page.locator(selector) : selector;
@@ -86,7 +86,7 @@ export class BasePage {
   }
 
   /**
-   * 模拟用户输入（带延迟）
+   * Simulate user typing (with delay)
    */
   async type(selector: string | Locator, text: string, delay: number = 100) {
     const locator = typeof selector === 'string' ? this.page.locator(selector) : selector;
@@ -97,7 +97,7 @@ export class BasePage {
   }
 
   /**
-   * 选择下拉选项
+   * Select dropdown option
    */
   async selectOption(selector: string | Locator, value: string | string[]) {
     const locator = typeof selector === 'string' ? this.page.locator(selector) : selector;
@@ -106,7 +106,7 @@ export class BasePage {
   }
 
   /**
-   * 勾选复选框
+   * Check checkbox
    */
   async check(selector: string | Locator) {
     const locator = typeof selector === 'string' ? this.page.locator(selector) : selector;
@@ -115,7 +115,7 @@ export class BasePage {
   }
 
   /**
-   * 取消勾选复选框
+   * Uncheck checkbox
    */
   async uncheck(selector: string | Locator) {
     const locator = typeof selector === 'string' ? this.page.locator(selector) : selector;
@@ -124,7 +124,7 @@ export class BasePage {
   }
 
   /**
-   * 悬停元素
+   * Hover over element
    */
   async hover(selector: string | Locator) {
     const locator = typeof selector === 'string' ? this.page.locator(selector) : selector;
@@ -132,10 +132,10 @@ export class BasePage {
     await locator.hover();
   }
 
-  // ==================== 等待操作 ====================
+  // ==================== Wait Operations ====================
 
   /**
-   * 等待元素可见
+   * Wait for element to be visible
    */
   async waitForElement(selector: string | Locator, timeout: number = 5000): Promise<Locator> {
     const locator = typeof selector === 'string' ? this.page.locator(selector) : selector;
@@ -144,7 +144,7 @@ export class BasePage {
   }
 
   /**
-   * 等待元素消失
+   * Wait for element to disappear
    */
   async waitForElementToDisappear(selector: string | Locator, timeout: number = 5000) {
     const locator = typeof selector === 'string' ? this.page.locator(selector) : selector;
@@ -152,14 +152,14 @@ export class BasePage {
   }
 
   /**
-   * 等待网络请求完成
+   * Wait for network requests to complete
    */
   async waitForNetworkIdle(timeout: number = 5000) {
     await this.page.waitForLoadState('networkidle', { timeout });
   }
 
   /**
-   * 智能等待 - 等待元素出现或消失
+   * Smart wait - wait for element to appear or disappear
    */
   async smartWait(selector: string, action: 'appear' | 'disappear' = 'appear', timeout: number = 5000) {
     const locator = this.page.locator(selector);
@@ -170,10 +170,10 @@ export class BasePage {
     }
   }
 
-  // ==================== 验证操作 ====================
+  // ==================== Validation Operations ====================
 
   /**
-   * 验证元素可见
+   * Verify element is visible
    */
   async expectVisible(selector: string | Locator) {
     const locator = typeof selector === 'string' ? this.page.locator(selector) : selector;
@@ -181,7 +181,7 @@ export class BasePage {
   }
 
   /**
-   * 验证元素不可见
+   * Verify element is hidden
    */
   async expectHidden(selector: string | Locator) {
     const locator = typeof selector === 'string' ? this.page.locator(selector) : selector;
@@ -189,7 +189,7 @@ export class BasePage {
   }
 
   /**
-   * 验证元素文本
+   * Verify element text
    */
   async expectText(selector: string | Locator, expectedText: string | RegExp) {
     const locator = typeof selector === 'string' ? this.page.locator(selector) : selector;
@@ -197,7 +197,7 @@ export class BasePage {
   }
 
   /**
-   * 验证元素包含文本
+   * Verify element contains text
    */
   async expectContainsText(selector: string | Locator, expectedText: string) {
     const locator = typeof selector === 'string' ? this.page.locator(selector) : selector;
@@ -205,21 +205,21 @@ export class BasePage {
   }
 
   /**
-   * 验证页面标题
+   * Verify page title
    */
   async expectTitle(expectedTitle: string | RegExp) {
     await expect(this.page).toHaveTitle(expectedTitle);
   }
 
   /**
-   * 验证页面URL
+   * Verify page URL
    */
   async expectURL(expectedURL: string | RegExp) {
     await expect(this.page).toHaveURL(expectedURL);
   }
 
   /**
-   * 验证元素数量
+   * Verify element count
    */
   async expectCount(selector: string | Locator, expectedCount: number) {
     const locator = typeof selector === 'string' ? this.page.locator(selector) : selector;
@@ -227,17 +227,17 @@ export class BasePage {
   }
 
   /**
-   * 验证元素属性
+   * Verify element attribute
    */
   async expectAttribute(selector: string | Locator, attribute: string, value: string | RegExp) {
     const locator = typeof selector === 'string' ? this.page.locator(selector) : selector;
     await expect(locator).toHaveAttribute(attribute, value);
   }
 
-  // ==================== 获取信息 ====================
+  // ==================== Get Information ====================
 
   /**
-   * 获取元素文本
+   * Get element text
    */
   async getText(selector: string | Locator): Promise<string> {
     const locator = typeof selector === 'string' ? this.page.locator(selector) : selector;
@@ -246,7 +246,7 @@ export class BasePage {
   }
 
   /**
-   * 获取元素属性
+   * Get element attribute
    */
   async getAttribute(selector: string | Locator, attribute: string): Promise<string | null> {
     const locator = typeof selector === 'string' ? this.page.locator(selector) : selector;
@@ -255,31 +255,31 @@ export class BasePage {
   }
 
   /**
-   * 获取页面标题
+   * Get page title
    */
   async getTitle(): Promise<string> {
     return await this.page.title();
   }
 
   /**
-   * 获取当前URL
+   * Get current URL
    */
   async getCurrentURL(): Promise<string> {
     return this.page.url();
   }
 
   /**
-   * 检查元素是否存在
+   * Check if element exists
    */
   async elementExists(selector: string | Locator): Promise<boolean> {
     const locator = typeof selector === 'string' ? this.page.locator(selector) : selector;
     return await locator.count() > 0;
   }
 
-  // ==================== 截图和调试 ====================
+  // ==================== Screenshot and Debug ====================
 
   /**
-   * 截图
+   * Take screenshot
    */
   async takeScreenshot(name: string, fullPage: boolean = true) {
     await this.page.screenshot({ 
@@ -289,7 +289,7 @@ export class BasePage {
   }
 
   /**
-   * 元素截图
+   * Take element screenshot
    */
   async takeElementScreenshot(selector: string | Locator, name: string) {
     const locator = typeof selector === 'string' ? this.page.locator(selector) : selector;
@@ -298,24 +298,24 @@ export class BasePage {
     });
   }
 
-  // ==================== 键盘和鼠标操作 ====================
+  // ==================== Keyboard and Mouse Operations ====================
 
   /**
-   * 按键操作
+   * Press key
    */
   async pressKey(key: string) {
     await this.page.keyboard.press(key);
   }
 
   /**
-   * 组合键操作
+   * Press key combination
    */
   async pressKeys(...keys: string[]) {
     await this.page.keyboard.press(keys.join('+'));
   }
 
   /**
-   * 拖拽操作
+   * Drag and drop operation
    */
   async dragAndDrop(source: string | Locator, target: string | Locator) {
     const sourceLocator = typeof source === 'string' ? this.page.locator(source) : source;
@@ -326,17 +326,17 @@ export class BasePage {
     await sourceLocator.dragTo(targetLocator);
   }
 
-  // ==================== 页面上下文 ====================
+  // ==================== Page Context ====================
 
   /**
-   * 获取页面实例
+   * Get page instance
    */
   getPage(): Page {
     return this.page;
   }
 
   /**
-   * 获取元素定位器
+   * Get element locator
    */
   getLocator(selector: string): Locator {
     return this.page.locator(selector);

@@ -6,10 +6,10 @@ import { faker } from '@faker-js/faker';
  */
 export class TestDataFactory {
   
-  // ==================== 基础数据工厂 ====================
+  // ==================== Basic Data Factory ====================
 
   /**
-   * 生成随机字符串
+   * Generate random string
    */
   static createString(length: number = 10, pattern?: string): string {
     if (pattern) {
@@ -19,72 +19,75 @@ export class TestDataFactory {
   }
 
   /**
-   * 生成随机数字
+   * Generate random number
    */
   static createNumber(min: number = 1, max: number = 100): number {
     return faker.number.int({ min, max });
   }
 
   /**
-   * 生成随机布尔值
+   * Generate random boolean
    */
   static createBoolean(): boolean {
     return faker.datatype.boolean();
   }
 
   /**
-   * 生成随机日期
+   * Generate random date
    */
   static createDate(startDate?: Date, endDate?: Date): Date {
     return faker.date.between({ from: startDate || '2020-01-01', to: endDate || new Date() });
   }
 
   /**
-   * 生成随机邮箱
+   * Generate random email
    */
   static createEmail(domain?: string): string {
-    return faker.internet.email({ domain });
+    if (domain) {
+      return faker.internet.email({ provider: domain });
+    }
+    return faker.internet.email();
   }
 
   /**
-   * 生成随机URL
+   * Generate random URL
    */
   static createUrl(): string {
     return faker.internet.url();
   }
 
   /**
-   * 生成随机手机号
+   * Generate random phone number
    */
   static createPhoneNumber(): string {
     return faker.phone.number();
   }
 
   /**
-   * 生成随机姓名
+   * Generate random name
    */
   static createName(): string {
     return faker.person.fullName();
   }
 
   /**
-   * 生成随机用户名
+   * Generate random username
    */
   static createUsername(): string {
     return faker.internet.userName();
   }
 
   /**
-   * 生成随机密码
+   * Generate random password
    */
   static createPassword(length: number = 12): string {
     return faker.internet.password({ length });
   }
 
-  // ==================== 用户数据工厂 ====================
+  // ==================== User Data Factory ====================
 
   /**
-   * 生成用户数据
+   * Generate user data
    */
   static createUser(overrides: Partial<UserData> = {}): UserData {
     return {
@@ -100,44 +103,44 @@ export class TestDataFactory {
   }
 
   /**
-   * 生成管理员用户数据
+   * Generate admin user data
    */
   static createAdminUser(overrides: Partial<UserData> = {}): UserData {
     return this.createUser({
       username: 'admin',
       email: 'admin@example.com',
       password: 'admin123',
-      firstName: '管理员',
-      lastName: '系统',
+      firstName: 'Admin',
+      lastName: 'System',
       ...overrides
     });
   }
 
   /**
-   * 生成测试用户数据
+   * Generate test user data
    */
   static createTestUser(overrides: Partial<UserData> = {}): UserData {
     return this.createUser({
       username: 'testuser',
       email: 'test@example.com',
       password: 'password123',
-      firstName: '测试',
-      lastName: '用户',
+      firstName: 'Test',
+      lastName: 'User',
       ...overrides
     });
   }
 
   /**
-   * 生成多个用户数据
+   * Generate multiple user data
    */
   static createUsers(count: number, overrides: Partial<UserData> = {}): UserData[] {
     return Array.from({ length: count }, () => this.createUser(overrides));
   }
 
-  // ==================== 表单数据工厂 ====================
+  // ==================== Form Data Factory ====================
 
   /**
-   * 生成登录表单数据
+   * Generate login form data
    */
   static createLoginFormData(overrides: Partial<LoginFormData> = {}): LoginFormData {
     return {
@@ -149,7 +152,7 @@ export class TestDataFactory {
   }
 
   /**
-   * 生成注册表单数据
+   * Generate registration form data
    */
   static createRegistrationFormData(overrides: Partial<RegistrationFormData> = {}): RegistrationFormData {
     const password = faker.internet.password({ length: 12 });
@@ -166,7 +169,7 @@ export class TestDataFactory {
   }
 
   /**
-   * 生成密码修改表单数据
+   * Generate password change form data
    */
   static createPasswordChangeFormData(overrides: Partial<PasswordChangeFormData> = {}): PasswordChangeFormData {
     const newPassword = faker.internet.password({ length: 12 });
@@ -178,10 +181,10 @@ export class TestDataFactory {
     };
   }
 
-  // ==================== 搜索数据工厂 ====================
+  // ==================== Search Data Factory ====================
 
   /**
-   * 生成搜索查询数据
+   * Generate search query data
    */
   static createSearchQuery(overrides: Partial<SearchQuery> = {}): SearchQuery {
     return {
@@ -196,7 +199,7 @@ export class TestDataFactory {
   }
 
   /**
-   * 生成搜索结果数据
+   * Generate search results data
    */
   static createSearchResults(count: number, overrides: Partial<SearchResult> = {}): SearchResult[] {
     return Array.from({ length: count }, () => ({
@@ -209,10 +212,10 @@ export class TestDataFactory {
     }));
   }
 
-  // ==================== 通知数据工厂 ====================
+  // ==================== Notification Data Factory ====================
 
   /**
-   * 生成通知数据
+   * Generate notification data
    */
   static createNotification(overrides: Partial<NotificationData> = {}): NotificationData {
     return {
@@ -227,16 +230,16 @@ export class TestDataFactory {
   }
 
   /**
-   * 生成多个通知数据
+   * Generate multiple notification data
    */
   static createNotifications(count: number, overrides: Partial<NotificationData> = {}): NotificationData[] {
     return Array.from({ length: count }, () => this.createNotification(overrides));
   }
 
-  // ==================== 文件数据工厂 ====================
+  // ==================== File Data Factory ====================
 
   /**
-   * 生成文件数据
+   * Generate file data
    */
   static createFileData(overrides: Partial<FileData> = {}): FileData {
     return {
@@ -249,7 +252,7 @@ export class TestDataFactory {
   }
 
   /**
-   * 生成图片文件数据
+   * Generate image file data
    */
   static createImageFileData(overrides: Partial<FileData> = {}): FileData {
     return this.createFileData({
@@ -258,10 +261,10 @@ export class TestDataFactory {
     });
   }
 
-  // ==================== 地址数据工厂 ====================
+  // ==================== Address Data Factory ====================
 
   /**
-   * 生成地址数据
+   * Generate address data
    */
   static createAddress(overrides: Partial<AddressData> = {}): AddressData {
     return {
@@ -274,24 +277,24 @@ export class TestDataFactory {
     };
   }
 
-  // ==================== 边界值数据工厂 ====================
+  // ==================== Boundary Value Data Factory ====================
 
   /**
-   * 生成边界值测试数据
+   * Generate boundary value test data
    */
   static createBoundaryTestData(): BoundaryTestData {
     return {
-      // 字符串边界值
+      // String boundary values
       strings: {
         empty: '',
         minLength: 'a',
         maxLength: 'a'.repeat(1000),
         specialChars: '!@#$%^&*()_+-=[]{}|;:,.<>?',
-        unicode: '测试文本🎉🚀',
+        unicode: 'Test text 🎉🚀',
         numbers: '123456789'
       },
       
-      // 数字边界值
+      // Number boundary values
       numbers: {
         zero: 0,
         negative: -1,
@@ -302,17 +305,17 @@ export class TestDataFactory {
         nan: NaN
       },
       
-      // 邮箱边界值
+      // Email boundary values
       emails: {
         empty: '',
         invalid: 'invalid-email',
         withoutAt: 'testexample.com',
         withoutDomain: 'test@',
         longDomain: `test@${'a'.repeat(100)}.com`,
-        unicode: '测试@example.com'
+        unicode: 'test@example.com'
       },
       
-      // 密码边界值
+      // Password boundary values
       passwords: {
         empty: '',
         minLength: '12345',
@@ -320,48 +323,48 @@ export class TestDataFactory {
         onlyNumbers: '123456789',
         onlyLetters: 'abcdefgh',
         specialChars: '!@#$%^&*()',
-        unicode: '密码测试'
+        unicode: 'password test'
       }
     };
   }
 
-  // ==================== 性能测试数据工厂 ====================
+  // ==================== Performance Test Data Factory ====================
 
   /**
-   * 生成性能测试数据
+   * Generate performance test data
    */
   static createPerformanceTestData(): PerformanceTestData {
     return {
-      // 大量用户数据
+      // Large user dataset
       largeUserSet: this.createUsers(1000),
       
-      // 大量搜索结果
+      // Large search results
       largeSearchResults: this.createSearchResults(1000),
       
-      // 大量通知
+      // Large notifications
       largeNotifications: this.createNotifications(500),
       
-      // 压力测试数据
+      // Stress test data
       stressTestData: {
         concurrentUsers: 100,
         requestsPerSecond: 50,
-        testDuration: 300, // 5分钟
-        rampUpTime: 60 // 1分钟
+        testDuration: 300, // 5 minutes
+        rampUpTime: 60 // 1 minute
       }
     };
   }
 
-  // ==================== 随机数据工厂 ====================
+  // ==================== Random Data Factory ====================
 
   /**
-   * 生成随机数组
+   * Generate random array
    */
   static createArray<T>(generator: () => T, count: number): T[] {
     return Array.from({ length: count }, generator);
   }
 
   /**
-   * 生成随机对象
+   * Generate random object
    */
   static createObject<T>(generator: () => T, count: number): Record<string, T> {
     const obj: Record<string, T> = {};
@@ -372,21 +375,21 @@ export class TestDataFactory {
   }
 
   /**
-   * 从数组中随机选择
+   * Pick random item from array
    */
   static pickRandom<T>(array: T[]): T {
     return faker.helpers.arrayElement(array);
   }
 
   /**
-   * 从数组中随机选择多个
+   * Pick multiple random items from array
    */
   static pickRandomMultiple<T>(array: T[], count: number): T[] {
     return faker.helpers.arrayElements(array, count);
   }
 }
 
-// ==================== 数据类型定义 ====================
+// ==================== Data Type Definitions ====================
 
 export interface UserData {
   username: string;

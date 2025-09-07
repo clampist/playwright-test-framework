@@ -1,16 +1,14 @@
 // Core Framework Unified Export
 // This file exports all core functionality for teams to use
 
-// Export BasePage and related types
+// Export BasePage
 export { BasePage } from './BasePage';
-export type { BasePageOptions } from './BasePage';
 
 // Export helper functions
 export {
   waitForElement,
   waitForElementToDisappear,
   waitForNetworkIdle,
-  smartWait,
   retryOperation,
   waitForCondition,
   formatDateTime,
@@ -27,8 +25,11 @@ export {
 export { TestDataFactory } from './test-data-factory';
 export type { 
   UserData, 
-  FormData, 
-  SearchData, 
+  LoginFormData,
+  RegistrationFormData,
+  PasswordChangeFormData,
+  SearchQuery,
+  SearchResult,
   NotificationData,
   FileData,
   AddressData,
@@ -36,9 +37,24 @@ export type {
   PerformanceTestData
 } from './test-data-factory';
 
-// Export configuration types
-export type { EnvironmentConfig } from '../tests/config/environment';
-export type { TestConfigType } from '../tests/config/test-config';
+// Export core configuration types
+export type { CoreEnvironmentConfig } from './config';
+export type { CoreTestConfig } from './config';
+
+// Export environment manager
+export { 
+  BaseEnvironmentManager,
+  CoreEnvironmentManager, 
+  coreEnvironmentManager,
+  getBaseURL,
+  getApiURL,
+  getTimeout,
+  getRetries,
+  isHeadless,
+  getSlowMo,
+  getEnvironment,
+  isCI
+} from './core-env';
 
 // Re-export commonly used Playwright types
 export type { Page, Locator, expect, ElementHandle } from '@playwright/test';

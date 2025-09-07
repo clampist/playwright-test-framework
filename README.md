@@ -100,19 +100,19 @@ npm run test:debug
 npm run test:report
 ```
 
-## 测试命令
+## Test Commands
 
-| 命令 | 描述 |
+| Command | Description |
 |------|------|
-| `npm test` | 运行所有测试 |
-| `npm run test:headed` | 运行测试并显示浏览器 |
-| `npm run test:ui` | 运行 Playwright UI 模式 |
-| `npm run test:debug` | 调试模式运行测试 |
-| `npm run test:report` | 显示测试报告 |
-| `npm run test:codegen` | 生成测试代码 |
-| `npm run install:browsers` | 安装浏览器 |
+| `npm test` | Run all tests |
+| `npm run test:headed` | Run tests with browser visible |
+| `npm run test:ui` | Run Playwright UI mode |
+| `npm run test:debug` | Run tests in debug mode |
+| `npm run test:report` | Show test reports |
+| `npm run test:codegen` | Generate test code |
+| `npm run install:browsers` | Install browsers |
 
-## 编写测试
+## Writing Tests
 
 ### Architecture Overview
 
@@ -129,6 +129,16 @@ Our test framework adopts a clear layered architecture designed for multi-team c
 - **DSL Layer (dsl/)** - Custom domain-specific language, business-oriented test methods
 - **Data Layer (data/)** - Business-related test data
 - **Config Layer (config/)** - Test environment and test configuration management
+
+## Documentation
+
+### Core Framework Guide
+For comprehensive information about using the core framework, see:
+- **[Core Framework Guide](docs/CORE_FRAMEWORK_GUIDE.md)** - Complete guide to core framework usage, components, and best practices
+
+### Team-Specific Documentation
+For team-specific implementations and examples:
+- **[TTAM Team Guide](docs/TTAM_TEAM_GUIDE.md)** - TikTok Ads Management team's test automation guide
 
 ## Multi-Team Collaboration
 
@@ -154,7 +164,7 @@ Each team maintains their own test project with:
 - **Easy Updates**: Core framework updates are automatically available
 - **Reduced Duplication**: Common functionality is shared across teams
 
-### 基础测试示例
+### Basic Test Example
 
 ```typescript
 import { test, expect } from '@playwright/test';
@@ -165,7 +175,7 @@ test('should display correct title', async ({ page }) => {
 });
 ```
 
-### 使用页面对象模型
+### Using Page Object Model
 
 ```typescript
 import { test, expect } from '@playwright/test';
@@ -179,7 +189,7 @@ test('should login successfully', async ({ page }) => {
 });
 ```
 
-### 使用业务流程封装
+### Using Business Process Encapsulation
 
 ```typescript
 import { test, expect } from '@playwright/test';
@@ -192,36 +202,36 @@ test('should login as admin', async ({ page }) => {
 });
 ```
 
-### 使用自定义DSL
+### Using Custom DSL
 
 ```typescript
 import { test, expect } from '@playwright/test';
 import { UserDSL } from './dsl/UserDSL';
 
-test('用户登录并更新资料', async ({ page }) => {
+test('User login and update profile', async ({ page }) => {
   const user = new UserDSL(page);
   await user.loginAs('testuser');
   await user.updateProfile({
-    firstName: '张',
-    lastName: '三',
-    email: 'zhangsan@example.com'
+    firstName: 'John',
+    lastName: 'Doe',
+    email: 'johndoe@example.com'
   });
   await user.verifyProfile({
-    firstName: '张',
-    lastName: '三',
-    email: 'zhangsan@example.com'
+    firstName: 'John',
+    lastName: 'Doe',
+    email: 'johndoe@example.com'
   });
 });
 ```
 
-### 使用数据驱动测试
+### Using Data-Driven Testing
 
 ```typescript
 import { test, expect } from '@playwright/test';
 import { UserDSL } from './dsl/UserDSL';
 import { TestDataFactory } from '../../core/test-data-factory';
 
-test('数据驱动用户注册测试', async ({ page }) => {
+test('Data-driven user registration test', async ({ page }) => {
   const user = new UserDSL(page);
   const registrationData = TestDataFactory.createRegistrationFormData({
     username: 'newuser',
@@ -237,7 +247,7 @@ test('数据驱动用户注册测试', async ({ page }) => {
 });
 ```
 
-### 使用测试夹具
+### Using Test Fixtures
 
 ```typescript
 import { test, expect } from './fixtures/auth.fixture';
@@ -248,22 +258,22 @@ test('should access protected page', async ({ authenticatedPage }) => {
 });
 ```
 
-## 配置说明
+## Configuration
 
-### Playwright 配置
+### Playwright Configuration
 
-- **多浏览器支持**: Chrome, Firefox, Safari
-- **移动端测试**: Pixel 5, iPhone 12
-- **并行执行**: 支持并行测试
-- **重试机制**: CI 环境下自动重试
-- **报告生成**: HTML, JSON, JUnit 格式
+- **Multi-browser Support**: Chrome, Firefox, Safari
+- **Mobile Testing**: Pixel 5, iPhone 12
+- **Parallel Execution**: Support for parallel testing
+- **Retry Mechanism**: Automatic retry in CI environment
+- **Report Generation**: HTML, JSON, JUnit formats
 
-### 环境配置
+### Environment Configuration
 
-支持多环境配置：
-- `development` - 开发环境
-- `staging` - 预发布环境  
-- `production` - 生产环境
+Support for multiple environments:
+- `development` - Development environment
+- `staging` - Staging environment  
+- `production` - Production environment
 
 ## Best Practices
 
@@ -295,35 +305,35 @@ test('should access protected page', async ({ authenticatedPage }) => {
 3. **Configuration**: Each team maintains their own environment configuration
 4. **Documentation**: Each team maintains their own README and documentation
 
-### 测试编写最佳实践
+### Test Writing Best Practices
 
-1. **统一 Locator 封装** - 使用语义化的 getter 方法，避免硬编码选择器
-2. **测试夹具** - 使用夹具来设置测试环境，减少重复代码
-3. **数据驱动** - 使用测试数据工厂，将测试数据与测试逻辑分离
-4. **等待策略** - 使用智能等待机制，避免硬编码等待时间
-5. **错误处理** - 添加适当的错误处理和重试机制
-6. **测试隔离** - 确保测试之间相互独立
-7. **业务语言** - 使用贴近业务语言的测试方法名和注释
+1. **Unified Locator Encapsulation** - Use semantic getter methods, avoid hardcoded selectors
+2. **Test Fixtures** - Use fixtures to set up test environment, reduce duplicate code
+3. **Data-Driven** - Use test data factory to separate test data from test logic
+4. **Wait Strategy** - Use smart wait mechanisms, avoid hardcoded wait times
+5. **Error Handling** - Add appropriate error handling and retry mechanisms
+6. **Test Isolation** - Ensure tests are independent of each other
+7. **Business Language** - Use test method names and comments that are close to business language
 
-## 常见问题
+## FAQ
 
-### Q: 如何添加新的浏览器？
-A: 在 `playwright.config.ts` 的 `projects` 数组中添加新的浏览器配置。
+### Q: How to add new browsers?
+A: Add new browser configuration in the `projects` array in `playwright.config.ts`.
 
-### Q: 如何设置不同的测试环境？
-A: 使用环境变量 `NODE_ENV` 和 `BASE_URL` 来配置不同环境。
+### Q: How to set up different test environments?
+A: Use environment variables `NODE_ENV` and `BASE_URL` to configure different environments.
 
-### Q: 如何生成测试代码？
-A: 运行 `npm run test:codegen` 启动 Playwright 代码生成器。
+### Q: How to generate test code?
+A: Run `npm run test:codegen` to start the Playwright code generator.
 
-## 贡献
+## Contributing
 
-1. Fork 项目
-2. 创建功能分支
-3. 提交更改
-4. 推送到分支
-5. 创建 Pull Request
+1. Fork the project
+2. Create a feature branch
+3. Commit your changes
+4. Push to the branch
+5. Create a Pull Request
 
-## 许可证
+## License
 
 MIT License

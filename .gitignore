@@ -16,6 +16,9 @@ playwright/.cache/
 .env.test.local
 .env.production.local
 
+# TTAM business layer environment variables
+tests/ttam/.env.ttam
+
 # IDE
 .vscode/
 .idea/

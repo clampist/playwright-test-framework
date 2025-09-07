@@ -6,7 +6,7 @@ import { Page, Locator, expect } from '@playwright/test';
  */
 
 /**
- * 等待元素出现并可见
+ * Wait for element to appear and be visible
  */
 export async function waitForElement(page: Page, selector: string, timeout: number = 5000): Promise<Locator> {
   const locator = page.locator(selector);
@@ -15,7 +15,7 @@ export async function waitForElement(page: Page, selector: string, timeout: numb
 }
 
 /**
- * 等待元素消失
+ * Wait for element to disappear
  */
 export async function waitForElementToDisappear(page: Page, selector: string, timeout: number = 5000): Promise<void> {
   const locator = page.locator(selector);
@@ -23,7 +23,7 @@ export async function waitForElementToDisappear(page: Page, selector: string, ti
 }
 
 /**
- * 随机延迟
+ * Random delay
  */
 export async function randomDelay(min: number = 1000, max: number = 3000): Promise<void> {
   const delay = Math.floor(Math.random() * (max - min + 1)) + min;
@@ -31,7 +31,7 @@ export async function randomDelay(min: number = 1000, max: number = 3000): Promi
 }
 
 /**
- * 生成随机字符串
+ * Generate random string
  */
 export function generateRandomString(length: number = 8): string {
   const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -43,14 +43,14 @@ export function generateRandomString(length: number = 8): string {
 }
 
 /**
- * 生成随机邮箱
+ * Generate random email
  */
 export function generateRandomEmail(): string {
   return `test-${generateRandomString()}@example.com`;
 }
 
 /**
- * 截取页面截图
+ * Take page screenshot
  */
 export async function takeScreenshot(page: Page, name: string): Promise<void> {
   await page.screenshot({ 
@@ -60,35 +60,35 @@ export async function takeScreenshot(page: Page, name: string): Promise<void> {
 }
 
 /**
- * 验证页面URL
+ * Verify page URL
  */
 export async function expectPageURL(page: Page, expectedURL: string | RegExp): Promise<void> {
   await expect(page).toHaveURL(expectedURL);
 }
 
 /**
- * 验证元素文本内容
+ * Verify element text content
  */
 export async function expectElementText(locator: Locator, expectedText: string | RegExp): Promise<void> {
   await expect(locator).toHaveText(expectedText);
 }
 
 /**
- * 验证元素可见性
+ * Verify element visibility
  */
 export async function expectElementVisible(locator: Locator): Promise<void> {
   await expect(locator).toBeVisible();
 }
 
 /**
- * 验证元素不可见
+ * Verify element is hidden
  */
 export async function expectElementHidden(locator: Locator): Promise<void> {
   await expect(locator).toBeHidden();
 }
 
 /**
- * 点击元素并等待导航
+ * Click element and wait for navigation
  */
 export async function clickAndWaitForNavigation(page: Page, locator: Locator): Promise<void> {
   await Promise.all([
@@ -98,7 +98,7 @@ export async function clickAndWaitForNavigation(page: Page, locator: Locator): P
 }
 
 /**
- * 填写表单字段
+ * Fill form field
  */
 export async function fillFormField(page: Page, selector: string, value: string): Promise<void> {
   const field = page.locator(selector);
@@ -106,7 +106,7 @@ export async function fillFormField(page: Page, selector: string, value: string)
 }
 
 /**
- * 选择下拉选项
+ * Select dropdown option
  */
 export async function selectDropdownOption(page: Page, selector: string, value: string): Promise<void> {
   const dropdown = page.locator(selector);
@@ -114,7 +114,7 @@ export async function selectDropdownOption(page: Page, selector: string, value: 
 }
 
 /**
- * 检查元素是否存在
+ * Check if element exists
  */
 export async function elementExists(page: Page, selector: string): Promise<boolean> {
   const locator = page.locator(selector);
@@ -122,14 +122,14 @@ export async function elementExists(page: Page, selector: string): Promise<boole
 }
 
 /**
- * 等待网络请求完成
+ * Wait for network requests to complete
  */
 export async function waitForNetworkIdle(page: Page, timeout: number = 5000): Promise<void> {
   await page.waitForLoadState('networkidle', { timeout });
 }
 
 /**
- * 模拟用户输入
+ * Simulate user typing
  */
 export async function typeWithDelay(page: Page, selector: string, text: string, delay: number = 100): Promise<void> {
   const field = page.locator(selector);
@@ -142,7 +142,7 @@ export async function typeWithDelay(page: Page, selector: string, text: string, 
 }
 
 /**
- * 重试操作
+ * Retry operation
  */
 export async function retryOperation<T>(
   operation: () => Promise<T>,
@@ -166,7 +166,7 @@ export async function retryOperation<T>(
 }
 
 /**
- * 等待条件满足
+ * Wait for condition to be met
  */
 export async function waitForCondition(
   condition: () => Promise<boolean>,
@@ -186,21 +186,21 @@ export async function waitForCondition(
 }
 
 /**
- * 格式化日期时间
+ * Format date time
  */
 export function formatDateTime(date: Date = new Date()): string {
   return date.toISOString().replace(/[:.]/g, '-');
 }
 
 /**
- * 生成唯一ID
+ * Generate unique ID
  */
 export function generateUniqueId(): string {
   return `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
 }
 
 /**
- * 验证邮箱格式
+ * Validate email format
  */
 export function isValidEmail(email: string): boolean {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -208,7 +208,7 @@ export function isValidEmail(email: string): boolean {
 }
 
 /**
- * 验证URL格式
+ * Validate URL format
  */
 export function isValidUrl(url: string): boolean {
   try {
@@ -220,7 +220,7 @@ export function isValidUrl(url: string): boolean {
 }
 
 /**
- * 深度比较对象
+ * Deep compare objects
  */
 export function deepEqual(obj1: any, obj2: any): boolean {
   if (obj1 === obj2) return true;
@@ -247,14 +247,14 @@ export function deepEqual(obj1: any, obj2: any): boolean {
 }
 
 /**
- * 合并对象
+ * Merge objects
  */
 export function mergeObjects<T>(target: T, source: Partial<T>): T {
   return { ...target, ...source };
 }
 
 /**
- * 防抖函数
+ * Debounce function
  */
 export function debounce<T extends (...args: any[]) => any>(
   func: T,
@@ -269,7 +269,7 @@ export function debounce<T extends (...args: any[]) => any>(
 }
 
 /**
- * 节流函数
+ * Throttle function
  */
 export function throttle<T extends (...args: any[]) => any>(
   func: T,
