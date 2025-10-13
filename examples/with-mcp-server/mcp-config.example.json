@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "playwright-e2e": {
+      "command": "node",
+      "args": [
+        "--loader",
+        "ts-node/esm",
+        "/ABSOLUTE/PATH/TO/YOUR/PROJECT/core/mcp/server.ts"
+      ],
+      "cwd": "/ABSOLUTE/PATH/TO/YOUR/PROJECT",
+      "env": {
+        "BASE_URL": "http://localhost:3000",
+        "API_URL": "http://localhost:8080",
+        "NODE_ENV": "development"
+      }
+    }
+  }
+}
+

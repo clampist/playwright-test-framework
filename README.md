@@ -59,6 +59,86 @@ This is a complete project structure for frontend UI testing using Playwright, i
 - ✅ **Environment Configuration** - Multi-environment support
 - ✅ **Code Quality** - ESLint + Prettier
 - ✅ **Test Reporting** - HTML, JSON, JUnit reports
+- ✅ **MCP Server Integration** - AI-powered test automation through Cursor IDE
+
+## 🎭 MCP Server Integration (New!)
+
+This framework now includes a built-in **MCP (Model Context Protocol) Server** that enables AI-powered test automation through IDE integrations like Cursor.
+
+### What is MCP?
+
+MCP allows AI assistants to:
+- 🤖 **Execute tests** using natural language commands
+- 📊 **Analyze results** automatically
+- 🧪 **Generate tests** based on your requirements
+- 🔍 **Debug failures** with intelligent assistance
+
+### Quick Start with MCP
+
+1. **Start MCP Server:**
+   ```bash
+   npm run mcp-server
+   ```
+
+2. **Configure Cursor IDE:**
+   Add to `~/.cursor/mcp.json`:
+   ```json
+   {
+     "mcpServers": {
+       "playwright-e2e": {
+         "command": "node",
+         "args": ["--loader", "ts-node/esm", "/path/to/your/project/core/mcp/server.ts"],
+         "cwd": "/path/to/your/project",
+         "env": {
+           "BASE_URL": "http://localhost:3000"
+         }
+       }
+     }
+   }
+   ```
+
+3. **Use Natural Language:**
+   ```
+   "Run all E2E tests"
+   "Run login tests in headed mode"
+   "Show me the latest test results"
+   "Generate a test for the dashboard page"
+   ```
+
+### MCP Features
+
+#### Available Tools
+- **run_tests** - Execute tests with various options (headed, debug, grep, etc.)
+- **generate_test** - Generate test code using Playwright codegen
+- **view_report** - View test reports in various formats
+- **debug_test** - Launch tests in debug mode with Playwright Inspector
+
+#### Available Resources
+- **e2e://test-results/latest** - Latest test execution results (JSON)
+- **e2e://test-reports/summary** - Human-readable test summary
+- **e2e://screenshots/list** - List of failure screenshots
+
+### Documentation
+
+- **[MCP Server Guide](docs/MCP_SERVER_GUIDE.md)** - Complete setup and usage guide
+- **[MCP vs Direct Commands](docs/MCP_VS_DIRECT_COMMANDS.md)** - Why use MCP and comparison
+- **[Example Project](examples/with-mcp-server/)** - Working example with MCP integration
+
+### Benefits
+
+**Traditional Approach:**
+```bash
+# You need to remember commands
+npm test auth/login.spec.ts --headed --project=chromium
+```
+
+**With MCP:**
+```
+"Run login tests in headed mode with Chrome"
+→ AI understands and executes automatically
+```
+
+See [MCP vs Direct Commands](docs/MCP_VS_DIRECT_COMMANDS.md) for detailed comparison.
 
 ## Quick Start
 
