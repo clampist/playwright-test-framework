@@ -2,6 +2,7 @@
   "name": "playwright-mcp-example",
   "version": "1.0.0",
   "description": "Example project demonstrating Playwright testing with MCP Server integration",
+  "type": "module",
   "main": "index.js",
   "scripts": {
     "test": "playwright test",

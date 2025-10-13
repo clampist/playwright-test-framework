@@ -2,6 +2,7 @@
   "name": "@your-org/playwright-test-core",
   "version": "1.0.0",
   "description": "Core Playwright test framework for multi-team collaboration",
+  "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
