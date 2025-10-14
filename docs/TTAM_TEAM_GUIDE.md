@@ -8,9 +8,9 @@ This document provides comprehensive guidance for the TTAM (TikTok Ads Managemen
 
 Watch the TTAM test automation framework in action to see how it works:
 
-https://krevy.me/assets/qa/ttam-playwright-example.mp4
+![TTAM Playwright Demo](assets/ttam-playwright-example.mp4)
 
-> 💡 **Note**: The video player should display automatically above. If not, click the link to watch it directly.
+> 💡 **Note**: Click the video above to watch the demo. The video shows the complete workflow from campaign creation to execution.
 
 **This demo showcases:**
 - 🎯 Complete campaign creation workflow

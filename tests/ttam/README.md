@@ -10,9 +10,9 @@ This is the TTAM team's implementation of the Playwright test automation framewo
 
 Watch the TTAM test automation framework in action:
 
-https://krevy.me/assets/qa/ttam-playwright-example.mp4
+![TTAM Playwright Demo](../../docs/assets/ttam-playwright-example.mp4)
 
-> 💡 **Note**: The video player should display automatically above. If not, click the link to watch it directly.
+> 💡 **Note**: Click the video above to watch the demo. The video shows the complete workflow from campaign creation to execution.
 
 **What you'll see in the demo:**
 - 🎯 Complete campaign creation workflow from start to finish
