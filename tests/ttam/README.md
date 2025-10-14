@@ -10,13 +10,23 @@ This is the TTAM team's implementation of the Playwright test automation framewo
 
 Watch the TTAM test automation framework in action:
 
-<video width="100%" controls>
-  <source src="https://krevy.me/assets/qa/ttam-playwright-example.mp4" type="video/mp4">
-  Your browser does not support the video tag. 
-  <a href="https://krevy.me/assets/qa/ttam-playwright-example.mp4">Click here to watch the demo video</a>
-</video>
+<div align="center">
+  <video width="100%" height="auto" controls preload="metadata" style="max-width: 800px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+    <source src="https://krevy.me/assets/qa/ttam-playwright-example.mp4" type="video/mp4">
+    <p>Your browser doesn't support HTML5 video. <a href="https://krevy.me/assets/qa/ttam-playwright-example.mp4">Click here to download the video</a>.</p>
+  </video>
+</div>
 
-**[📹 View Demo Video](https://krevy.me/assets/qa/ttam-playwright-example.mp4)**
+<br>
+
+> 💡 **Tip**: If you don't see the video player above, you can [**watch it directly here**](https://krevy.me/assets/qa/ttam-playwright-example.mp4).
+
+**What you'll see in the demo:**
+- 🎯 Complete campaign creation workflow from start to finish
+- 📄 Page Object Model in action
+- 🔧 Business Service layer demonstration
+- 📝 DSL (Domain Specific Language) usage examples
+- 🐛 Real-time test execution and debugging
 
 ## ✨ Features
 

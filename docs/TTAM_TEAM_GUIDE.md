@@ -8,20 +8,23 @@ This document provides comprehensive guidance for the TTAM (TikTok Ads Managemen
 
 Watch the TTAM test automation framework in action to see how it works:
 
-<video width="100%" controls>
-  <source src="https://krevy.me/assets/qa/ttam-playwright-example.mp4" type="video/mp4">
-  Your browser does not support the video tag. 
-  <a href="https://krevy.me/assets/qa/ttam-playwright-example.mp4">Click here to watch the demo video</a>
-</video>
+<div align="center">
+  <video width="100%" height="auto" controls preload="metadata" style="max-width: 800px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+    <source src="https://krevy.me/assets/qa/ttam-playwright-example.mp4" type="video/mp4">
+    <p>Your browser doesn't support HTML5 video. <a href="https://krevy.me/assets/qa/ttam-playwright-example.mp4">Click here to download the video</a>.</p>
+  </video>
+</div>
 
-**[📹 View Demo Video](https://krevy.me/assets/qa/ttam-playwright-example.mp4)**
+<br>
 
-This demo showcases:
-- Complete campaign creation workflow
-- Page Object Model implementation
-- Business Service layer usage
-- DSL (Domain Specific Language) test examples
-- Debugging and test execution
+> 💡 **Tip**: If you don't see the video player above, you can [**watch it directly here**](https://krevy.me/assets/qa/ttam-playwright-example.mp4).
+
+**This demo showcases:**
+- 🎯 Complete campaign creation workflow
+- 📄 Page Object Model implementation
+- 🔧 Business Service layer usage
+- 📝 DSL (Domain Specific Language) test examples
+- 🐛 Debugging and test execution
 
 ## Project Structure
 
