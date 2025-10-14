@@ -4,6 +4,25 @@
 
 This document provides comprehensive guidance for the TTAM (TikTok Ads Management) team's test automation project. It covers the team's specific implementation, architecture, configuration, and best practices using the core Playwright test framework.
 
+## 🎥 Demo Video
+
+Watch the TTAM test automation framework in action to see how it works:
+
+<video width="100%" controls>
+  <source src="https://krevy.me/assets/qa/ttam-playwright-example.mp4" type="video/mp4">
+  Your browser does not support the video tag. 
+  <a href="https://krevy.me/assets/qa/ttam-playwright-example.mp4">Click here to watch the demo video</a>
+</video>
+
+**[📹 View Demo Video](https://krevy.me/assets/qa/ttam-playwright-example.mp4)**
+
+This demo showcases:
+- Complete campaign creation workflow
+- Page Object Model implementation
+- Business Service layer usage
+- DSL (Domain Specific Language) test examples
+- Debugging and test execution
+
 ## Project Structure
 
 ```
