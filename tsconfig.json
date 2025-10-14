@@ -1,9 +1,12 @@
 {
   "compilerOptions": {
     "target": "ES2020",
-    "lib": ["ES2020", "DOM"],
-    "module": "commonjs",
-    "moduleResolution": "node",
+    "lib": [
+      "ES2020",
+      "DOM"
+    ],
+    "module": "ES2020",
+    "moduleResolution": "bundler",
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
@@ -13,15 +16,33 @@
     "rootDir": "./",
     "baseUrl": "./",
     "paths": {
-      "@/*": ["./tests/*"],
-      "@core/*": ["./core/*"],
-      "@pages/*": ["./tests/pages/*"],
-      "@services/*": ["./tests/services/*"],
-      "@dsl/*": ["./tests/dsl/*"],
-      "@data/*": ["./tests/data/*"],
-      "@config/*": ["./tests/config/*"],
-      "@utils/*": ["./tests/utils/*"],
-      "@fixtures/*": ["./tests/fixtures/*"]
+      "@/*": [
+        "./tests/*"
+      ],
+      "@core/*": [
+        "./core/*"
+      ],
+      "@pages/*": [
+        "./tests/pages/*"
+      ],
+      "@services/*": [
+        "./tests/services/*"
+      ],
+      "@dsl/*": [
+        "./tests/dsl/*"
+      ],
+      "@data/*": [
+        "./tests/data/*"
+      ],
+      "@config/*": [
+        "./tests/config/*"
+      ],
+      "@utils/*": [
+        "./tests/utils/*"
+      ],
+      "@fixtures/*": [
+        "./tests/fixtures/*"
+      ]
     }
   },
   "include": [
