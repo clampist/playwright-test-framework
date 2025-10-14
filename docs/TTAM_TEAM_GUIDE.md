@@ -8,16 +8,9 @@ This document provides comprehensive guidance for the TTAM (TikTok Ads Managemen
 
 Watch the TTAM test automation framework in action to see how it works:
 
-<div align="center">
-  <video width="100%" height="auto" controls preload="metadata" style="max-width: 800px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-    <source src="https://krevy.me/assets/qa/ttam-playwright-example.mp4" type="video/mp4">
-    <p>Your browser doesn't support HTML5 video. <a href="https://krevy.me/assets/qa/ttam-playwright-example.mp4">Click here to download the video</a>.</p>
-  </video>
-</div>
+https://krevy.me/assets/qa/ttam-playwright-example.mp4
 
-<br>
-
-> 💡 **Tip**: If you don't see the video player above, you can [**watch it directly here**](https://krevy.me/assets/qa/ttam-playwright-example.mp4).
+> 💡 **Note**: The video player should display automatically above. If not, click the link to watch it directly.
 
 **This demo showcases:**
 - 🎯 Complete campaign creation workflow
