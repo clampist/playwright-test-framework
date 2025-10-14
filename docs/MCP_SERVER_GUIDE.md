@@ -53,6 +53,28 @@ Once configured, you can interact with your tests using natural language:
 "Generate a test for the dashboard page"
 ```
 
+## 🎬 Demo
+
+See the MCP integration in action:
+
+### Using Cursor IDE to Run Tests
+
+![Run tests in Cursor](assets/Run_tests_in_headed_mode_Cursor.gif)
+
+*Simply ask in natural language: "Run tests in headed mode" and the AI assistant executes the command for you. The screenshot shows the complete workflow from request to execution.*
+
+### Browser Test Execution
+
+![Run tests in Browser](assets/Run_tests_in_headed_mode_Browser.gif)
+
+*The tests run in the browser with full visibility of the test execution process. You can see all Playwright actions in real-time, including navigation, clicks, and assertions.*
+
+**Key Benefits Demonstrated:**
+- 🗣️ **Natural Language Interface** - No need to remember complex commands
+- ⚡ **Instant Execution** - AI understands and runs tests immediately
+- 👀 **Visual Feedback** - See tests running in real browsers
+- 🎯 **Context-Aware** - AI understands your testing context and requirements
+
 ## Installation
 
 ### Prerequisites
