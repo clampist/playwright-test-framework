@@ -105,6 +105,22 @@ MCP allows AI assistants to:
    "Generate a test for the dashboard page"
    ```
 
+### 🎬 Demo
+
+See the MCP integration in action:
+
+#### Using Cursor IDE to Run Tests
+
+![Run tests in Cursor](docs/assets/Run_tests_in_headed_mode_Cursor.gif)
+
+*Simply ask in natural language: "Run tests in headed mode" and the AI executes the command for you.*
+
+#### Browser Test Execution
+
+![Run tests in Browser](docs/assets/Run_tests_in_headed_mode_Browser.gif)
+
+*The tests run in the browser with full visibility of the test execution process.*
+
 ### MCP Features
 
 #### Available Tools
